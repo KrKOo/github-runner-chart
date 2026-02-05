@@ -1,0 +1,94 @@
+# Default values for github-runner.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: cerit.io/krko_o/github-runner
+  pullPolicy: Always
+  tag: "2026-02-05"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# GitHub Actions Runner Configuration
+github:
+  # Repository in format <owner>/<repo>
+  repo: "" 
+  # Name of the runner
+  runnerName: "github-runner"
+  # Secret containing the registration token
+  # Create the secret manually: kubectl create secret generic github-runner-secret --from-literal=reg-token=YOUR_TOKEN -n YOUR_NAMESPACE
+  regTokenSecret:
+    name: "github-runner-secret"
+    key: "reg-token"
+
+# Additional environment variables for the runner container
+extraEnv: []
+# - name: MY_CUSTOM_VAR
+#   value: "my-value"
+# - name: ANOTHER_VAR
+#   value: "another-value"
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Automatically mount a ServiceAccount's API credentials?
+  automount: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+
+# RBAC configuration for Helm deployments
+rbac:
+  # Specifies whether RBAC resources (Role and RoleBinding) should be created
+  create: true
+  # Additional rules to add to the Role
+  # Example:
+  # additionalRules:
+  #   - apiGroups: ["custom.example.com"]
+  #     resources: ["myresources"]
+  #     verbs: ["get", "list", "watch"]
+  additionalRules: []
+
+podAnnotations: {}
+
+podLabels: {}
+
+podSecurityContext:
+  runAsUser: 1000
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 500m
+    memory: 256Mi
+
+livenessProbe: {}
+
+readinessProbe: {}
+
+volumes: []
+
+volumeMounts: []
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

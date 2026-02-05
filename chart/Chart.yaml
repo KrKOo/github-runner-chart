@@ -1,0 +1,10 @@
+apiVersion: v2
+name: github-runner
+description: A Helm chart for deploying GitHub Actions self-hosted runners in Kubernetes
+type: application
+version: 1.0.0
+keywords:
+  - github
+  - actions
+  - runner
+  - ci/cd

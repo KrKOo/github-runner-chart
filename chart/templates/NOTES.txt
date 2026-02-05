@@ -1,0 +1,20 @@
+GitHub Actions Self-Hosted Runner has been deployed successfully!
+
+Your runner is now configured and will register with GitHub.
+
+To verify the deployment:
+  kubectl get pods -n {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "github-runner.name" . }},app.kubernetes.io/instance={{ .Release.Name }}"
+
+To view the runner logs:
+  kubectl logs -n {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "github-runner.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" --tail=100 -f
+
+To check the runner status in your GitHub repository:
+  1. Navigate to your repository: {{ .Values.github.repo }}
+  2. Go to Settings > Actions > Runners
+  3. You should see your runner "{{ .Values.github.runnerName }}" listed
+
+To upgrade the chart:
+  helm upgrade {{ .Release.Name }} . -n {{ .Release.Namespace }}
+
+To uninstall the chart:
+  helm uninstall {{ .Release.Name }} -n {{ .Release.Namespace }}
